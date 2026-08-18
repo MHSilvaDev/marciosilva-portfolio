@@ -468,6 +468,28 @@ statEls.forEach((el) => statObserver.observe(el));
   const submitBtn = form.querySelector('.contact-form__submit');
   const submitLabel = submitBtn.textContent;
 
+  // máscara de telefone BR: reformata a cada dígito digitado. Como não dá pra saber de
+  // antemão se vai ser fixo (4+4) ou celular (5+4), assume 4+4 até bater 11 dígitos —
+  // se o 11º dígito vier, reagrupa pra 5+4 (padrão aceito nos formulários BR)
+  const phoneInput = document.getElementById('contactPhone');
+  if (phoneInput) {
+    phoneInput.addEventListener('input', () => {
+      const digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+      const ddd = digits.slice(0, 2);
+      const rest = digits.slice(2);
+      let formatted = digits;
+      if (digits.length > 2 && rest.length <= 4) {
+        formatted = `(${ddd}) ${rest}`;
+      } else if (digits.length > 2) {
+        const splitAt = digits.length <= 10 ? 4 : 5;
+        formatted = `(${ddd}) ${rest.slice(0, splitAt)}-${rest.slice(splitAt)}`;
+      } else if (digits.length > 0) {
+        formatted = `(${digits}`;
+      }
+      phoneInput.value = formatted;
+    });
+  }
+
   function showFeedback(type, message) {
     feedback.textContent = message;
     feedback.className = `contact-form__feedback is-visible contact-form__feedback--${type}`;

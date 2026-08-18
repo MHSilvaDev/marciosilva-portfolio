@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marciosilva.dev/sitemap.xml
+Sitemap: https://marciosilva.dev.br/sitemap.xml

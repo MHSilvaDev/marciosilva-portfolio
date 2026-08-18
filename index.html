@@ -16,14 +16,14 @@
   <meta property="og:description" content="Landing pages e sites institucionais rápidos, sem enrolação, no ar em poucos dias. Desenvolvimento front-end para pequenos negócios que precisam vender mais.">
   <meta property="og:image" content="/assets/og-image.jpg">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:url" content="https://marciosilva.dev/">
+  <meta property="og:url" content="https://marciosilva.dev.br/">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Marcio Silva | Portfólio - Desenvolvedor Front-End">
   <meta name="twitter:description" content="Landing pages e sites institucionais rápidos, sem enrolação, no ar em poucos dias. Desenvolvimento front-end para pequenos negócios que precisam vender mais.">
   <meta name="twitter:image" content="/assets/og-image.jpg">
 
-  <link rel="canonical" href="https://marciosilva.dev/">
+  <link rel="canonical" href="https://marciosilva.dev.br/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
@@ -38,7 +38,7 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Marcio Silva — Desenvolvimento Web",
-    "url": "https://marciosilva.dev/",
+    "url": "https://marciosilva.dev.br/",
     "description": "Landing pages e sites institucionais rápidos, sem enrolação, no ar em poucos dias. Desenvolvimento front-end para pequenos negócios que precisam vender mais.",
     "areaServed": "BR",
     "founder": { "@type": "Person", "name": "Marcio Silva" },
@@ -122,7 +122,10 @@
               <span class="hero__mockup-dot hero__mockup-dot--yellow"></span>
               <span class="hero__mockup-dot hero__mockup-dot--green"></span>
             </span>
-            <img class="hero__mockup-img" src="assets/print-barbearia.png" alt="Preview do site Barbearia Premium" loading="lazy">
+            <picture>
+              <source srcset="assets/print-barbearia.webp" type="image/webp">
+              <img class="hero__mockup-img" src="assets/print-barbearia.png" alt="Preview do site Barbearia Premium" loading="eager" fetchpriority="high">
+            </picture>
           </a>
 
           <a
@@ -137,7 +140,10 @@
               <span class="hero__mockup-dot hero__mockup-dot--yellow"></span>
               <span class="hero__mockup-dot hero__mockup-dot--green"></span>
             </span>
-            <img class="hero__mockup-img" src="assets/print-clinica-odonto.png" alt="Preview do site Odontologia Premium" loading="lazy">
+            <picture>
+              <source srcset="assets/print-clinica-odonto.webp" type="image/webp">
+              <img class="hero__mockup-img" src="assets/print-clinica-odonto.png" alt="Preview do site Odontologia Premium" loading="eager">
+            </picture>
           </a>
 
           <a
@@ -152,7 +158,10 @@
               <span class="hero__mockup-dot hero__mockup-dot--yellow"></span>
               <span class="hero__mockup-dot hero__mockup-dot--green"></span>
             </span>
-            <img class="hero__mockup-img" src="assets/print-personal-trainer.png" alt="Preview do site Vigor Personal Trainer" loading="lazy">
+            <picture>
+              <source srcset="assets/print-personal-trainer.webp" type="image/webp">
+              <img class="hero__mockup-img" src="assets/print-personal-trainer.png" alt="Preview do site Vigor Personal Trainer" loading="eager">
+            </picture>
           </a>
 
           <a
@@ -167,7 +176,10 @@
               <span class="hero__mockup-dot hero__mockup-dot--yellow"></span>
               <span class="hero__mockup-dot hero__mockup-dot--green"></span>
             </span>
-            <img class="hero__mockup-img" src="assets/print_site_aurapen.png" alt="Preview do site AuraPen" loading="lazy">
+            <picture>
+              <source srcset="assets/print-site-aurapen.webp" type="image/webp">
+              <img class="hero__mockup-img" src="assets/print-site-aurapen.png" alt="Preview do site AuraPen" loading="eager">
+            </picture>
           </a>
         </div>
       </div>
@@ -403,7 +415,10 @@
         <div class="showcase__stage">
           <div class="showcase__slide is-active" data-index="0">
             <div class="showcase__media">
-              <img src="assets/print-clinica-odonto.png" alt="Preview da landing page para clínica odontológica" loading="eager">
+              <picture>
+                <source srcset="assets/print-clinica-odonto.webp" type="image/webp">
+                <img src="assets/print-clinica-odonto.png" alt="Preview da landing page para clínica odontológica" loading="eager">
+              </picture>
             </div>
             <div class="showcase__info">
               <span class="showcase__tag">Landing Page</span>
@@ -415,7 +430,10 @@
 
           <div class="showcase__slide" data-index="1">
             <div class="showcase__media">
-              <img src="assets/print-personal-trainer.png" alt="Preview da landing page para personal trainer" loading="lazy">
+              <picture>
+                <source srcset="assets/print-personal-trainer.webp" type="image/webp">
+                <img src="assets/print-personal-trainer.png" alt="Preview da landing page para personal trainer" loading="lazy">
+              </picture>
             </div>
             <div class="showcase__info">
               <span class="showcase__tag">Landing Page</span>
@@ -427,7 +445,10 @@
 
           <div class="showcase__slide" data-index="2">
             <div class="showcase__media">
-              <img src="assets/print-barbearia.png" alt="Preview do site institucional para barbearia" loading="lazy">
+              <picture>
+                <source srcset="assets/print-barbearia.webp" type="image/webp">
+                <img src="assets/print-barbearia.png" alt="Preview do site institucional para barbearia" loading="lazy">
+              </picture>
             </div>
             <div class="showcase__info">
               <span class="showcase__tag">Site Institucional</span>
@@ -439,11 +460,6 @@
 
           <div class="showcase__slide" data-index="3" data-has-video>
             <div class="showcase__media">
-              <!--
-                TODO: gravar e adicionar assets/aurapen-preview.webm e assets/aurapen-preview.mp4
-                (gravação de tela do scroll cinematográfico do site, não confundir com o
-                video2.mp4 já usado dentro do projeto Aura Pen, que é um vídeo de fundo diferente)
-              -->
               <video
                 class="showcase__video"
                 muted
@@ -451,7 +467,7 @@
                 playsinline
                 autoplay
                 preload="none"
-                poster="assets/print_site_aurapen.png"
+                poster="assets/print-site-aurapen.png"
               >
                 <source data-src="assets/aurapen-preview.webm" type="video/webm">
                 <source data-src="assets/aurapen-preview.mp4" type="video/mp4">
@@ -517,15 +533,15 @@
     <!-- CONTATO -->
     <section class="section section--cta" id="contato">
       <div class="section__inner">
-        <div class="contato__grid">
-          <div class="contato__main">
-            <span class="marker">06_CONTATO</span>
-            <h2 class="section__title reveal-up">Vamos construir algo incrível juntos?</h2>
-            <p class="lead reveal-up">Me conta um pouco sobre seu negócio e o que você precisa — respondo rápido.</p>
+        <span class="marker">06_CONTATO</span>
+        <h2 class="section__title reveal-up">Vamos construir algo incrível juntos?</h2>
+        <p class="lead reveal-up">Me conta um pouco sobre seu negócio e o que você precisa. Respondo rápido.</p>
 
+        <div class="contato__grid">
+          <div class="contato__box reveal-up">
             <div class="contact-form__feedback" id="contactFeedback" role="status" aria-live="polite"></div>
 
-            <form class="contact-form reveal-up" id="contactForm" action="https://formspree.io/f/xaewprpn" method="POST">
+            <form class="contact-form" id="contactForm" action="https://formspree.io/f/xaewprpn" method="POST">
               <input type="hidden" name="_subject" value="Novo contato pelo portfólio">
 
               <div class="contact-form__field">
@@ -537,6 +553,10 @@
                 <input type="email" id="contactEmail" name="email" autocomplete="email" required>
               </div>
               <div class="contact-form__field">
+                <label for="contactPhone">Telefone / WhatsApp</label>
+                <input type="tel" id="contactPhone" name="phone" autocomplete="tel" placeholder="(34) 99999-9999" pattern="\(\d{2}\) \d{4,5}-\d{4}" maxlength="16" required>
+              </div>
+              <div class="contact-form__field">
                 <label for="contactMessage">Mensagem</label>
                 <textarea id="contactMessage" name="message" rows="5" required></textarea>
               </div>
@@ -545,14 +565,14 @@
             </form>
           </div>
 
-          <div class="contato__side">
-            <aside class="contato__whats reveal-up">
+          <aside class="contato__box contato__box--side reveal-up">
+            <div class="contato__whats">
               <svg class="contato__whats-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
               <p class="contato__whats-text">Se preferir, me chama direto no WhatsApp. Respondo mais rápido por lá.</p>
               <a href="https://wa.me/5534999147815" class="btn btn--primary contato__whats-btn" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-            </aside>
+            </div>
 
-            <aside class="contato__status reveal-up">
+            <div class="contato__status">
               <div class="contato__status-list">
                 <p class="contato__status-item"><span class="term-ok">✓</span> Resposta em até 24h</p>
                 <p class="contato__status-item"><span class="term-ok">✓</span> Disponível para novos projetos</p>
@@ -561,8 +581,8 @@
                 <svg class="contato__status-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                 MHSilvaDev
               </a>
-            </aside>
-          </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

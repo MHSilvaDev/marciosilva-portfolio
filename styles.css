@@ -23,6 +23,11 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* <picture> não deve participar do layout (flex/absolute) — só existe pra escolher o
+   formato da imagem. display:contents faz o <img> de dentro se comportar como se fosse
+   filho direto do container, preservando as regras de flex/tamanho já escritas pra ele */
+picture { display: contents; }
+
 html { scroll-behavior: smooth; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -946,7 +951,14 @@ em { font-style: italic; color: var(--teal-light); }
 .step__title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
 .step__text { font-size: 0.92rem; color: #B7B5AE; }
 
-@media (max-width: 960px) {
+/* entre ~640-840px o conteúdo já cabe em 4 colunas sem cortar texto, mas cada coluna
+   fica tão estreita que sobra bastante espaço vazio de um jeito que não parece
+   intencional — um 2x2 aproveita a largura de tablet melhor antes de empilhar de vez */
+@media (max-width: 840px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
   .steps { grid-template-columns: 1fr; gap: 2.75rem; }
 }
 
@@ -958,14 +970,28 @@ em { font-style: italic; color: var(--teal-light); }
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: start;
   gap: 4vw;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
+}
+
+/* mesmo padrão visual dos cards de Serviços (.card): fundo grafite, borda sutil,
+   radius padrão — sem o hover de elevação, que não faz sentido pra um card com
+   formulário/links dentro (a pessoa passa o mouse por cima o tempo todo) */
+.contato__box {
+  background: var(--graphite);
+  border: 1px solid rgba(245, 244, 240, 0.08);
+  border-radius: var(--radius);
+  padding: 2.5rem 2.25rem;
+}
+.contato__box--side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
 }
 
 .contact-form {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  margin-top: 2rem;
   max-width: 480px;
 }
 .contact-form__field { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -1000,7 +1026,7 @@ em { font-style: italic; color: var(--teal-light); }
   border-radius: var(--radius);
   font-size: 0.9rem;
   max-width: 480px;
-  margin-top: 2rem;
+  margin-bottom: 1.75rem;
 }
 .contact-form__feedback.is-visible { display: block; }
 .contact-form__feedback--success {
@@ -1014,16 +1040,9 @@ em { font-style: italic; color: var(--teal-light); }
   color: var(--cream);
 }
 
-/* coluna direita: dois cards agrupados no topo (align-items:start no .contato__grid
-   já evita esticar essa coluna pra igualar a altura do formulário) — o gap entre eles
-   fica aqui, não em margin nos cards individuais, pra não depender de qual vem primeiro */
-.contato__side {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-
+/* bloco do WhatsApp: mantém o destaque em bronze como sub-card dentro da caixa
+   unificada (.contato__box--side), diferenciando visualmente do bloco de status/links
+   logo abaixo, que fica só com uma divisória sutil separando os dois */
 .contato__whats {
   display: flex;
   flex-direction: column;
@@ -1032,22 +1051,20 @@ em { font-style: italic; color: var(--teal-light); }
   background: rgba(176, 141, 87, 0.06);
   border: 1px solid rgba(176, 141, 87, 0.25);
   border-radius: var(--radius);
-  padding: 2.25rem 2rem;
+  padding: 1.75rem 1.5rem;
 }
 .contato__whats-icon { width: 2.25rem; height: 2.25rem; color: var(--bronze); fill: currentColor; }
 .contato__whats-text { font-size: 0.98rem; color: #D8D6CF; }
 
-/* card secundário — mesma linguagem visual do editor/terminal (Sobre): fundo/borda/
-   radius padrão do site, fonte monoespaçada e ✓ verde-petróleo reaproveitados do
-   .term-ok já usado no terminal */
+/* bloco de status — mesma linguagem visual do terminal (Sobre): fonte monoespaçada e
+   ✓ verde-petróleo reaproveitados do .term-ok. Divisória sutil (mesmo estilo já usado
+   entre a lista de status e o link do GitHub) separa esse bloco do .contato__whats acima */
 .contato__status {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  background: var(--graphite-soft);
-  border: 1px solid rgba(245, 244, 240, 0.1);
-  border-radius: var(--radius);
-  padding: 1.75rem 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(245, 244, 240, 0.08);
 }
 .contato__status-list { display: flex; flex-direction: column; gap: 0.6rem; }
 .contato__status-item {
@@ -1071,7 +1088,6 @@ em { font-style: italic; color: var(--teal-light); }
 @media (max-width: 960px) {
   .contato__grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .contact-form { max-width: none; }
-  .contato__side { margin-top: 0; }
 }
 
 /* ============================================
