@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chromium-cli --session hero)",
+      "Bash(node -e ' *)",
+      "Bash(node check-hero.js)",
+      "Bash(node --check \"/c/Users/marci/OneDrive/Área de Trabalho/Projetos Freela/portifolio/portfolio-marcio-silva-v2/script.js\")",
+      "Bash(node check-vectorfield.js)",
+      "Bash(node check-vf-reduced.js)",
+      "Bash(node check-4mockups.js)",
+      "Bash(node check-showcase.js)"
+    ]
+  }
+}

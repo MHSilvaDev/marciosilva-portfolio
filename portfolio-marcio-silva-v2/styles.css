@@ -1,0 +1,1207 @@
+/* ============================================
+   TOKENS
+   ============================================ */
+:root {
+  --graphite: #12151A;
+  --graphite-soft: #1A1E25;
+  --graphite-softer: #21262F;
+  --cream: #F5F4F0;
+  --teal: #1B4B43;
+  --teal-light: #2A6B5F;
+  --bronze: #B08D57;
+  --slate: #4C6B8A;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+
+  --container: 1160px;
+  --container-wide: 1560px; /* mesma largura do .hero__grid — compartilhada com o .nav__inner pra manter os dois alinhados */
+  --radius: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 0.4s var(--ease);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--graphite);
+  color: var(--cream);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+em { font-style: italic; color: var(--teal-light); }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--bronze);
+  color: var(--graphite);
+  padding: 0.75rem 1.25rem;
+  z-index: 300;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus { left: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   PRELOADER
+   ============================================ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--graphite);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  transition: opacity 0.6s var(--ease), visibility 0.6s var(--ease);
+}
+
+.preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__label {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7A786F;
+}
+
+.preloader__count {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--bronze);
+  font-weight: 500;
+}
+
+/* ============================================
+   LAYOUT HELPERS
+   ============================================ */
+.section { padding: clamp(4.5rem, 9vw, 8rem) 1.5rem; }
+.section--alt { background: var(--graphite-soft); }
+.section--cta {
+  background: linear-gradient(180deg, var(--graphite) 0%, var(--graphite-soft) 100%);
+}
+
+.section__inner { max-width: var(--container); margin: 0 auto; }
+.section__inner--narrow { max-width: 680px; }
+
+.marker {
+  display: block;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-bottom: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.marker--light { color: rgba(245, 244, 240, 0.4); }
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  margin-bottom: 2.5rem;
+  max-width: 20ch;
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: #D8D6CF;
+  margin-bottom: 1.25rem;
+  max-width: 60ch;
+}
+.lead strong { color: var(--cream); font-weight: 600; }
+
+.about-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0 0 1.5rem;
+  max-width: 60ch;
+}
+.about-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 1.05rem;
+  color: #D8D6CF;
+}
+.about-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bronze);
+}
+.about-list strong { color: var(--cream); font-weight: 600; }
+
+/* ============================================
+   SOBRE — GRID + CARD "EDITOR DE CÓDIGO"
+   ============================================ */
+.sobre__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: 4vw;
+  margin-top: 2rem;
+}
+
+/* coluna direita: editor + terminal, mesma largura, empilhados */
+.sobre__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0; /* item de grid não deve crescer além da própria célula por causa do código largo dentro */
+}
+
+.editor {
+  display: flex;
+  background: var(--graphite-soft);
+  border: 1px solid rgba(245, 244, 240, 0.1);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+/* terminal — mesma identidade visual do editor, card separado */
+.terminal {
+  background: var(--graphite-soft);
+  border: 1px solid rgba(245, 244, 240, 0.1);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.terminal__titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: var(--graphite-softer);
+  border-bottom: 1px solid rgba(245, 244, 240, 0.08);
+}
+.terminal__label {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  color: #7A786F;
+}
+.terminal__body {
+  padding: 1.1rem 1rem;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.9;
+  color: #D8D6CF;
+}
+.terminal__line {
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.terminal__line.is-typed { opacity: 1; }
+.term-prompt { color: var(--bronze); }
+.term-cmd { color: var(--cream); }
+.term-ok { color: var(--teal-light); margin-right: 0.35em; }
+
+/* faixa de ícones estilo activity bar do VS Code — só decorativa */
+.editor__activitybar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  background: var(--graphite-softer);
+  border-right: 1px solid rgba(245, 244, 240, 0.08);
+}
+.editor__abicon {
+  display: flex;
+  width: 18px; height: 18px;
+  color: rgba(245, 244, 240, 0.32);
+  position: relative;
+}
+.editor__abicon svg { width: 100%; height: 100%; }
+.editor__abicon--active {
+  color: var(--cream);
+}
+.editor__abicon--active::before {
+  content: '';
+  position: absolute;
+  left: -0.85rem;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: var(--bronze);
+  border-radius: 2px;
+}
+
+.editor__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor__titlebar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--graphite-softer);
+  border-bottom: 1px solid rgba(245, 244, 240, 0.08);
+}
+.editor__dots { display: flex; align-items: center; gap: 6px; }
+.editor__dot { width: 10px; height: 10px; border-radius: 50%; }
+.editor__dot--red { background: #ED6A5E; }
+.editor__dot--yellow { background: #F4BF4F; }
+.editor__dot--green { background: #61C454; }
+
+.editor__filename {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #C9C7C0;
+}
+.editor__file-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px; height: 16px;
+  border-radius: 3px;
+  background: #F4BF4F;
+  color: var(--graphite);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.editor__code {
+  display: flex;
+  padding: 1.25rem 1rem;
+  overflow-x: auto;
+}
+.editor__gutter {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  padding-right: 1rem;
+  margin-right: 1rem;
+  border-right: 1px solid rgba(245, 244, 240, 0.08);
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--slate);
+  user-select: none;
+}
+.editor__lines {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  white-space: pre;
+}
+.editor__line {
+  display: inline-block;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.editor__line.is-typed { opacity: 1; }
+
+.tok-key { color: var(--bronze); }
+.tok-string { color: var(--teal-light); }
+.tok-prop { color: #8FA8C4; }
+.tok-punct { color: #7A786F; }
+
+.editor__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--cream);
+  vertical-align: -0.15em;
+  opacity: 0;
+}
+.editor__cursor.is-blinking {
+  opacity: 1;
+  animation: editorCursorBlink 1s step-end infinite;
+}
+@keyframes editorCursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.editor__statusbar {
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  background: var(--graphite-softer);
+  border-top: 1px solid rgba(245, 244, 240, 0.08);
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  color: #7A786F;
+}
+
+@media (max-width: 960px) {
+  .sobre__grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  /* width:100% explícito é necessário aqui: margem auto num item de grid desativa o
+     stretch padrão e faz o painel voltar a se dimensionar pelo conteúdo (o código largo),
+     estourando a coluna — com width:100% ele preenche a célula (342px) e só usa o
+     max-width/centralização se a célula for maior que 480px. editor e terminal, como
+     filhos de um flex-column dentro do painel, herdam a largura sem precisar repetir o fix */
+  .sobre__panel { width: 100%; max-width: 480px; margin: 0 auto; }
+  /* faixa de ícones não cabe bem numa tela estreita sem brigar com o código — some aqui */
+  .editor__activitybar { display: none; }
+  .editor__gutter, .editor__lines { font-size: 0.7rem; }
+  .terminal__body { font-size: 0.78rem; }
+}
+
+/* Reveal-on-scroll base state (GSAP toggles .is-visible) */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary { background: var(--teal); color: var(--cream); }
+.btn--primary:hover { background: var(--teal-light); }
+.btn--accent {
+  background: transparent; border-color: var(--bronze); color: var(--bronze);
+  padding: 0.6rem 1.25rem; font-size: 0.9rem;
+}
+.btn--accent:hover { background: var(--bronze); color: var(--graphite); }
+.btn--ghost { border-color: rgba(245, 244, 240, 0.25); color: var(--cream); }
+.btn--ghost:hover { border-color: var(--cream); }
+.btn--lg { padding: 1.05rem 2.25rem; font-size: 1.05rem; }
+
+/* ============================================
+   NAV
+   ============================================ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: transparent;
+  padding: 0 3vw; /* mesmo inset lateral do .hero, aplicado no elemento externo — igual à estrutura do .hero/.hero__grid, pra alinhar de verdade em qualquer largura */
+  transition: background var(--transition), backdrop-filter var(--transition), box-shadow var(--transition);
+}
+.nav.is-scrolled {
+  background: rgba(18, 21, 26, 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(245, 244, 240, 0.08);
+}
+.nav__inner {
+  max-width: var(--container-wide); margin: 0 auto; padding: 1.75rem 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 2.5rem;
+}
+
+/* logo = identidade, tem que pesar mais que qualquer link do menu (font-size maior +
+   peso 600 + fonte display, contra os links em peso normal/sans) */
+.nav__logo {
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--cream);
+  line-height: 1;
+  white-space: nowrap;
+}
+.nav__logo-tag {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--bronze);
+  font-weight: 500;
+}
+
+.nav__links { display: flex; align-items: center; gap: 2.25rem; }
+
+/* links: ~62% do tamanho do logo (faixa de mercado 60-70%) e peso normal (o logo é 600) —
+   a hierarquia vem do contraste de tamanho + peso, não precisa de mais nada */
+.nav__links a:not(.nav__cta) {
+  position: relative;
+  font-size: 1rem;
+  color: #C9C7C0;
+  transition: color var(--transition);
+}
+.nav__links a:not(.nav__cta)::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -6px;
+  width: 100%; height: 1.5px;
+  background: var(--bronze);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+.nav__links a:not(.nav__cta):hover { color: var(--cream); }
+.nav__links a:not(.nav__cta):hover::after,
+.nav__links a:not(.nav__cta):focus-visible::after { transform: scaleX(1); }
+
+/* destaque da seção visível no momento (scroll spy via IntersectionObserver) */
+.nav__links a.is-active { color: var(--bronze); }
+.nav__links a.is-active::after { transform: scaleX(1); }
+
+.nav__cta { display: none; }
+.nav__toggle {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 0.4rem;
+}
+.nav__toggle span { width: 22px; height: 2px; background: var(--cream); transition: transform var(--transition), opacity var(--transition); }
+.nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  min-height: 108vh; display: flex; align-items: center;
+  padding: 8rem 3vw 4rem; position: relative; overflow: hidden;
+}
+.hero__bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 15%, rgba(27, 75, 67, 0.4) 0%, transparent 45%),
+    radial-gradient(circle at 8% 90%, rgba(176, 141, 87, 0.14) 0%, transparent 40%);
+}
+#heroCanvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  z-index: 0;
+}
+.hero__scrim {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  /* escurece atrás do texto (centro-esquerda) pra garantir contraste sobre o starfield */
+  background: radial-gradient(ellipse 900px 640px at 24% 46%, rgba(18, 21, 26, 0.8) 0%, rgba(18, 21, 26, 0.4) 45%, transparent 75%);
+}
+
+.hero__grid {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.hero__content { max-width: 620px; text-align: left; }
+
+/* mockups de navegador flutuantes (lado direito do Hero) — só aparecem em telas
+   grandes o bastante (ver media query min-width: 1024px mais abaixo) */
+.hero__mockups { display: none; }
+
+.hero__mockup {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: 60%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--graphite-soft);
+  border: 1px solid rgba(245, 244, 240, 0.12);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.hero__mockup:hover,
+.hero__mockup:focus-visible {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: 0 30px 65px rgba(0, 0, 0, 0.55);
+  z-index: 10;
+}
+
+.hero__mockup--1 { top: 0; right: 0; transform: rotate(-3deg); z-index: 4; }
+.hero__mockup--2 { top: 25%; left: 0; transform: rotate(4deg); z-index: 3; }
+.hero__mockup--3 { top: 50%; right: 6%; transform: rotate(-2deg); z-index: 2; }
+.hero__mockup--4 { bottom: 0; left: 14%; transform: rotate(3deg); z-index: 1; }
+
+.hero__mockup-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  background: var(--graphite-softer);
+  border-bottom: 1px solid rgba(245, 244, 240, 0.08);
+}
+.hero__mockup-dot { width: 8px; height: 8px; border-radius: 50%; }
+.hero__mockup-dot--red { background: #ED6A5E; }
+.hero__mockup-dot--yellow { background: #F4BF4F; }
+.hero__mockup-dot--green { background: #61C454; }
+
+.hero__mockup-img {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.hero__badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(245, 244, 240, 0.15);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: #C9C7C0;
+  margin-bottom: 2rem;
+  opacity: 0;
+}
+.hero__dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--teal-light);
+  box-shadow: 0 0 0 rgba(42, 107, 95, 0.6);
+  animation: pulse 2.2s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(42, 107, 95, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(42, 107, 95, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(42, 107, 95, 0); }
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 6.2vw, 4.6rem);
+  line-height: 1.15;
+  margin-bottom: 1.75rem;
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  color: #C9C7C0;
+  max-width: 46ch;
+  margin: 0 0 2.5rem;
+  opacity: 0;
+}
+
+.hero__actions {
+  display: flex; gap: 1rem; justify-content: flex-start; flex-wrap: wrap;
+  opacity: 0;
+}
+
+.hero__scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  opacity: 0.6;
+}
+.hero__scroll span {
+  width: 1px; height: 34px;
+  background: linear-gradient(180deg, var(--bronze), transparent);
+  animation: scrollLine 1.8s infinite ease;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  50.001% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.hero__scroll small {
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #7A786F;
+}
+
+/* ============================================
+   STATS
+   ============================================ */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(245, 244, 240, 0.08);
+}
+.stat__number {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 500;
+  color: var(--bronze);
+}
+.stat__suffix {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 500;
+  color: var(--bronze);
+}
+.stat__label {
+  display: block;
+  font-size: 0.88rem;
+  color: #A9A79F;
+  margin-top: 0.4rem;
+  max-width: 24ch;
+}
+
+/* ============================================
+   MARQUEE
+   ============================================ */
+.marquee-section {
+  padding: 3rem 0;
+  background: var(--graphite-softer);
+  overflow: hidden;
+  position: relative;
+}
+.marquee-section .marker {
+  max-width: var(--container);
+  margin: 0 auto 1.5rem;
+  padding: 0 1.5rem;
+}
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 2.5rem;
+  /* 22s foi calibrado pra 6 itens; com 12 (proporção 12/6 = 2x) a mesma velocidade
+     percebida pede o dobro do tempo pra percorrer, senão parece "acelerado" */
+  animation: marqueeScroll 44s linear infinite;
+}
+.marquee__sep {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.8vw, 2rem);
+  font-weight: 500;
+  color: rgba(245, 244, 240, 0.85);
+}
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.8vw, 2rem);
+  font-weight: 500;
+  color: rgba(245, 244, 240, 0.85);
+  white-space: nowrap;
+}
+/* alterna a cada outro ITEM (ignorando os separadores "·" no meio) — o ícone usa
+   fill="currentColor", então acompanha a cor do texto automaticamente */
+.marquee__item:nth-child(4n+3) { color: var(--bronze); }
+.marquee__icon {
+  width: 0.8em;
+  height: 0.8em;
+  flex-shrink: 0;
+}
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-section:hover .marquee__track { animation-play-state: paused; }
+
+/* ============================================
+   CARDS (Serviços)
+   ============================================ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  background: var(--graphite);
+  border: 1px solid rgba(245, 244, 240, 0.08);
+  border-radius: var(--radius);
+  padding: 2.25rem 2rem;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(176, 141, 87, 0.4);
+  box-shadow: 0 0 20px rgba(176, 141, 87, 0.15);
+}
+.card__num {
+  display: block;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  color: var(--bronze);
+  margin-bottom: 1rem;
+}
+.card__icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--bronze);
+  margin-bottom: 1.1rem;
+}
+.card__title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; margin-bottom: 0.75rem; }
+.card__text { font-size: 0.95rem; color: #B7B5AE; }
+.card__eta {
+  display: inline-flex;
+  margin-top: 1.5rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(176, 141, 87, 0.1);
+  color: var(--bronze);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ============================================
+   PROJECTS SHOWCASE (carrossel cinematográfico)
+   ============================================ */
+.projects .section__inner { margin-bottom: 2.5rem; }
+
+.showcase {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.showcase__stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--graphite-soft);
+}
+
+.showcase__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s var(--ease), visibility 0.9s var(--ease);
+}
+.showcase__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+.showcase__media {
+  position: absolute; inset: 0;
+}
+.showcase__media img,
+.showcase__media video {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 6s var(--ease);
+}
+.showcase__slide.is-active .showcase__media img,
+.showcase__slide.is-active .showcase__media video { transform: scale(1); }
+
+.showcase__media::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(10, 12, 15, 0.92) 0%, rgba(10, 12, 15, 0.15) 55%, transparent 80%);
+}
+
+.showcase__info {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  z-index: 2;
+}
+
+.showcase__tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-bottom: 0.6rem;
+}
+
+.showcase__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.showcase__text {
+  font-size: 0.95rem;
+  color: #D8D6CF;
+  max-width: 44ch;
+  margin-bottom: 1rem;
+}
+
+.showcase__link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cream);
+  border-bottom: 1px solid var(--bronze);
+  padding-bottom: 2px;
+  transition: color var(--transition);
+}
+.showcase__link:hover { color: var(--bronze); }
+
+.showcase__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.showcase__arrow {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 244, 240, 0.2);
+  background: transparent;
+  color: var(--cream);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+.showcase__arrow:hover { border-color: var(--bronze); background: rgba(176, 141, 87, 0.1); transform: scale(1.05); }
+
+.showcase__dots { display: flex; gap: 0.6rem; }
+.showcase__dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(245, 244, 240, 0.25);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  padding: 0;
+}
+.showcase__dot.is-active { background: var(--bronze); transform: scale(1.3); }
+
+/* ============================================
+   STEPS
+   ============================================ */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+.step { position: relative; }
+
+/* barra de progresso individual — cada step anima a sua própria, sem depender da
+   posição de nenhum outro elemento (evita os bugs de alinhamento entre desktop e
+   mobile que a linha conectora compartilhada tinha). Reaproveita a classe .reveal-up
+   já existente no .step: quando o ScrollTrigger de reveal adiciona .is-visible, a
+   barra preenche junto — mesmo gatilho, sem necessidade de outro ScrollTrigger */
+.step__bar {
+  display: block;
+  width: 0;
+  height: 3px;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+  background: var(--bronze);
+  transition: width 0.7s var(--ease);
+}
+.step.is-visible .step__bar { width: 2.5rem; }
+
+.step__number {
+  display: block;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  color: var(--bronze);
+  margin-bottom: 0.75rem;
+}
+.step__title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+.step__text { font-size: 0.92rem; color: #B7B5AE; }
+
+@media (max-width: 960px) {
+  .steps { grid-template-columns: 1fr; gap: 2.75rem; }
+}
+
+/* ============================================
+   CONTATO — GRID + FORMULÁRIO + CARD WHATSAPP
+   ============================================ */
+.contato__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: 4vw;
+  margin-top: 2rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  max-width: 480px;
+}
+.contact-form__field { display: flex; flex-direction: column; gap: 0.5rem; }
+.contact-form__field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #B7B5AE;
+}
+.contact-form__field input,
+.contact-form__field textarea {
+  background: var(--graphite-soft);
+  border: 1px solid rgba(245, 244, 240, 0.15);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--cream);
+  transition: border-color var(--transition);
+}
+.contact-form__field input:focus,
+.contact-form__field textarea:focus {
+  outline: none;
+  border-color: var(--bronze);
+}
+.contact-form__field textarea { resize: vertical; min-height: 130px; }
+.contact-form__submit { align-self: flex-start; margin-top: 0.25rem; }
+.contact-form__submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.contact-form__feedback {
+  display: none;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  max-width: 480px;
+  margin-top: 2rem;
+}
+.contact-form__feedback.is-visible { display: block; }
+.contact-form__feedback--success {
+  background: rgba(42, 107, 95, 0.18);
+  border: 1px solid var(--teal-light);
+  color: var(--cream);
+}
+.contact-form__feedback--error {
+  background: rgba(201, 123, 118, 0.12);
+  border: 1px solid #C97B76;
+  color: var(--cream);
+}
+
+/* coluna direita: dois cards agrupados no topo (align-items:start no .contato__grid
+   já evita esticar essa coluna pra igualar a altura do formulário) — o gap entre eles
+   fica aqui, não em margin nos cards individuais, pra não depender de qual vem primeiro */
+.contato__side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.contato__whats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  background: rgba(176, 141, 87, 0.06);
+  border: 1px solid rgba(176, 141, 87, 0.25);
+  border-radius: var(--radius);
+  padding: 2.25rem 2rem;
+}
+.contato__whats-icon { width: 2.25rem; height: 2.25rem; color: var(--bronze); fill: currentColor; }
+.contato__whats-text { font-size: 0.98rem; color: #D8D6CF; }
+
+/* card secundário — mesma linguagem visual do editor/terminal (Sobre): fundo/borda/
+   radius padrão do site, fonte monoespaçada e ✓ verde-petróleo reaproveitados do
+   .term-ok já usado no terminal */
+.contato__status {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: var(--graphite-soft);
+  border: 1px solid rgba(245, 244, 240, 0.1);
+  border-radius: var(--radius);
+  padding: 1.75rem 2rem;
+}
+.contato__status-list { display: flex; flex-direction: column; gap: 0.6rem; }
+.contato__status-item {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  color: #D8D6CF;
+}
+.contato__status-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: #B7B5AE;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(245, 244, 240, 0.08);
+  transition: color var(--transition);
+}
+.contato__status-link:hover { color: var(--cream); }
+.contato__status-icon { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+
+@media (max-width: 960px) {
+  .contato__grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .contact-form { max-width: none; }
+  .contato__side { margin-top: 0; }
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer { border-top: 1px solid rgba(245, 244, 240, 0.08); padding: 3rem 1.5rem 2rem; }
+.footer__inner {
+  max-width: var(--container); margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.5rem; margin-bottom: 1.5rem;
+}
+.footer__logo { font-family: var(--font-display); font-size: 1.1rem; }
+.footer__links { display: flex; flex-wrap: wrap; gap: 1.1rem 1.25rem; font-size: 0.9rem; color: #B7B5AE; }
+.footer__links a:hover { color: var(--cream); }
+.footer__social { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem; }
+.footer__social a {
+  display: inline-flex;
+  color: var(--bronze);
+  transition: color var(--transition), transform var(--transition);
+}
+.footer__social a:hover { color: var(--cream); transform: translateY(-2px); }
+.footer__social svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.footer__copy { max-width: var(--container); margin: 0 auto; font-size: 0.8rem; color: #7A786F; text-align: center; }
+
+/* ============================================
+   RESPONSIVE — NAV MOBILE
+   ============================================ */
+/* com os links maiores e o container mais largo, o desktop já fica apertado entre
+   ~850-900px (testado) — 960px dá margem de sobra e reaproveita o breakpoint que o
+   hero já usa, em vez de criar mais um valor mágico só pro nav */
+@media (max-width: 960px) {
+  .nav__toggle { display: flex; }
+  .nav__links {
+    position: fixed; top: 0; right: 0; height: 100vh; width: min(78vw, 320px);
+    background: var(--graphite-soft);
+    flex-direction: column; justify-content: center; align-items: flex-start;
+    gap: 1.75rem; padding: 2rem 2.5rem;
+    transform: translateX(100%);
+    transition: transform var(--transition);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.35);
+  }
+  .nav__links.is-open { transform: translateX(0); }
+  /* especificidade precisa igualar ".nav__links a:not(.nav__cta)" (0,0,2,1) da regra base,
+     senão o font-size do desktop vence mesmo dentro da media query mobile */
+  .nav__links a:not(.nav__cta) { font-size: 1.2rem; } /* empilhado e com mais espaço, pode ser maior que no desktop */
+  .nav__cta {
+    display: inline-flex;
+    margin-top: 0.5rem;
+  }
+  /* .nav__links a (specificidade 0,1,1) venceria o font-size do .btn--accent — sobrescreve
+     com um seletor mais específico pra manter a proporção original do botão */
+  .nav__links a.nav__cta { font-size: 0.9rem; }
+}
+
+@media (max-width: 640px) {
+  .showcase__controls { gap: 1rem; }
+  .showcase__stage { aspect-ratio: 4 / 5; }
+}
+
+/* ============================================
+   RESPONSIVE — HERO
+   ============================================ */
+
+/* mockups de projeto só cabem confortavelmente ao lado do texto a partir daqui —
+   abaixo disso ficam ocultos por completo pra não brigar com a legibilidade do hero */
+@media (min-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 2vw;
+  }
+  .hero__mockups {
+    display: block;
+    position: relative;
+    height: clamp(500px, 46vw, 660px);
+  }
+}
+
+@media (max-width: 960px) {
+  /* preenche a tela de forma equilibrada — nem os 108vh do desktop (sobra vazio demais
+     sem o visual ao lado), nem auto puro (espreme o hero contra a seção seguinte).
+     dvh lida melhor com a barra de endereço do navegador mobile que aparece/some ao
+     rolar; vh fica como fallback pra navegadores sem suporte */
+  .hero { min-height: 96vh; min-height: 96dvh; padding: 6rem 3vw 4rem; }
+  .hero__grid { text-align: center; }
+  .hero__content { max-width: 100%; margin: 0 auto; }
+  .hero__badge { margin-left: auto; margin-right: auto; margin-bottom: 1.5rem; }
+  /* o clamp do desktop (min 2.6rem) já não cabe direito na largura de um celular, mas o
+     título precisa ter a mesma força/presença que tem no desktop — piso bem mais alto
+     que o texto corrido ao redor, ocupando proporção parecida da largura da tela */
+  .hero__title { font-size: clamp(2.3rem, 6vw, 3rem); line-height: 1.18; margin-bottom: 1.1rem; }
+  .hero__subtitle { margin-left: auto; margin-right: auto; margin-bottom: 1.75rem; }
+  .hero__actions { justify-content: center; }
+  #heroCanvas { opacity: 0.6; }
+  /* com os mockups agora ocupando o fim do hero, o indicador fixo a 2.5rem do rodapé
+     passa a se sobrepor ao segundo mockup — o padding-bottom do .hero (4rem) já garante
+     respiro suficiente até a próxima seção, o indicador vira redundante aqui */
+  .hero__scroll { display: none; }
+
+  /* versão simplificada dos mockups: só os 2 primeiros, no fluxo normal (sem posição
+     absoluta), abaixo dos botões — mas com rotação leve em direções opostas + sobreposição
+     parcial, recriando em miniatura o efeito de profundidade "leque" do desktop */
+  .hero__mockups {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2.5rem;
+  }
+  .hero__mockup {
+    position: relative;
+    width: min(250px, 70vw);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+  }
+  .hero__mockup:nth-child(1) {
+    transform: translateX(-8%) rotate(-4deg);
+    z-index: 2;
+  }
+  .hero__mockup:nth-child(2) {
+    transform: translateX(8%) rotate(3deg);
+    z-index: 1;
+    margin-top: -3.25rem; /* sobrepõe o card de cima, em vez de só empilhar */
+  }
+  .hero__mockup:nth-child(1):hover, .hero__mockup:nth-child(1):focus-visible {
+    transform: translateX(-8%) rotate(-4deg) scale(1.04);
+  }
+  .hero__mockup:nth-child(2):hover, .hero__mockup:nth-child(2):focus-visible {
+    transform: translateX(8%) rotate(3deg) scale(1.04);
+  }
+  .hero__mockup--3, .hero__mockup--4 { display: none; }
+}
+
+@media (max-width: 560px) {
+  #heroCanvas { opacity: 0.4; }
+}
