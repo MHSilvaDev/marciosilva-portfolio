@@ -1,6 +1,6 @@
 # Contexto do Projeto — Portfólio Marcio Silva
 
-> Este arquivo vive na raiz do projeto (`portfolio-marcio-silva-v2/CONTEXT.md`, ao lado do README.md) — cole o conteúdo na primeira mensagem do Claude Code, ou aponte pro caminho dele, pra eu (Claude) retomar sem perder o histórico de decisões.
+> Este arquivo vive na raiz do repositório (`CONTEXT.md`, ao lado do README.md) — cole o conteúdo na primeira mensagem do Claude Code, ou aponte pro caminho dele, pra eu (Claude) retomar sem perder o histórico de decisões.
 
 ## Quem é o cliente
 
@@ -82,7 +82,7 @@ Estrutura de camadas atual dentro de `.hero` (nessa ordem no DOM): `.hero__bg` (
 
 ## Estrutura de arquivos
 ```
-portfolio-marcio-silva-v2/   ← raiz do projeto (pasta que se publica no Vercel/Netlify)
+./   ← raiz do repositório (arquivos direto aqui, sem subpasta — GitHub Pages exige isso pra servir do domínio raiz)
 ├── CONTEXT.md
 ├── README.md
 ├── index.html
