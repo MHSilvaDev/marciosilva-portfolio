@@ -1,53 +1,79 @@
-# Portfólio — Marcio Silva (v2)
+# Marcio Silva — Portfólio
 
-Site estático (HTML/CSS/JS + GSAP via CDN) pronto para deploy no Vercel ou Netlify.
+Portfólio pessoal de desenvolvedor front-end, construído com HTML, CSS e JavaScript puro. Sem frameworks, sem build step — a mesma stack que uso nos projetos que entrego para clientes.
 
-## O que mudou da v1 para a v2
+**Site ao vivo:** [marciosilva.dev.br](https://marciosilva.dev.br)
 
-- **Preloader** de entrada com contagem
-- **Cursor customizado** no desktop (decorativo, aumenta sobre links/botões)
-- **Marcadores de seção** (§ 01, § 02...) no lugar do eyebrow simples
-- **Stats animados** na seção Sobre (contam de 0 até o valor ao entrar na tela)
-- **Ferramentas em marquee** (faixa rolando infinitamente, pausa no hover)
-- **Carrossel cinematográfico de projetos** — um projeto grande por vez, com fade suave, autoplay (pausa no hover), setas e dots de navegação
-- **Scroll reveals** via GSAP + ScrollTrigger em todas as seções
-- Toda a paleta e tipografia da v1 mantidas (grafite + verde-petróleo + bronze, Fraunces + Inter)
+## Sobre
 
-## Antes de publicar, ajuste:
+Sou técnico eletricista com mais de 12 anos de experiência em manutenção industrial, hoje em transição para desenvolvimento web. Curso Análise e Desenvolvimento de Sistemas e Engenharia de Software, e uso esse portfólio para apresentar meu trabalho em landing pages e sites institucionais para pequenos negócios.
 
-1. ~~**WhatsApp:** troque `5500000000000`~~ — feito, número real (`5534999147815`) já em uso em todos os botões e no rodapé.
-2. **Imagens dos projetos:** crie a pasta `assets/` (já existe, vazia) e adicione os screenshots reais:
-   - `projeto-dentista.jpg`
-   - `projeto-personal.jpg`
-   - `projeto-barbearia.jpg`
-   Para o carrossel ficar bonito, use imagens com boa resolução horizontal (mínimo 1600x900px), de preferência screenshots reais das landing pages ou mockups em dispositivo.
-3. **Imagem Open Graph:** adicione `assets/og-image.jpg` (1200x630px).
-4. **Links dos projetos:** troque os `href="#"` nos slides do carrossel pelos links reais.
-5. **Domínio:** troque `https://marciosilva.dev/` pelo domínio que você registrar.
-6. **Quantidade de projetos no carrossel:** hoje são 3 slides. Pra adicionar mais, copie o bloco `.showcase__slide` no HTML e o botão `.showcase__dot` correspondente — o JavaScript já reconhece automaticamente pela quantidade de elementos.
+## Stack
 
-## Sobre o GSAP
+- **HTML5 / CSS3 / JavaScript** — sem framework, sem dependência de build
+- **GSAP + ScrollTrigger** (via CDN) — animações de scroll
+- **Formspree** — envio do formulário de contato sem backend próprio
+- **Zoho Mail** — e-mail profissional (`contato@marciosilva.dev.br`), com MX, SPF e DKIM configurados
+- **GitHub Pages** — hospedagem, com domínio próprio e HTTPS ativo
 
-O projeto carrega GSAP e ScrollTrigger via CDN (cdnjs). Caso a rede do usuário bloqueie o CDN, o site tem um fallback: após 1.5s, se o GSAP não carregar, todos os elementos aparecem normalmente sem animação (sem quebrar o layout).
-
-## Deploy rápido
-
-- **Vercel:** `vercel --prod` na pasta do projeto, ou conecte o repositório GitHub.
-- **Netlify:** arraste a pasta em [app.netlify.com/drop](https://app.netlify.com/drop), ou conecte via GitHub.
-
-## Estrutura de arquivos
+## Estrutura do projeto
 
 ```
 /
 ├── index.html
 ├── styles.css
 ├── script.js
-├── favicon.svg
+├── favicon.svg           # ícone do site (monograma "MS")
 ├── robots.txt
 ├── sitemap.xml
+├── LICENSE
+├── .gitignore
 └── assets/
-    ├── projeto-dentista.jpg
-    ├── projeto-personal.jpg
-    ├── projeto-barbearia.jpg
-    └── og-image.jpg
+    ├── og-image.jpg              # prévia de compartilhamento (WhatsApp/LinkedIn)
+    ├── print-barbearia.png / .webp
+    ├── print-clinica-odonto.png / .webp
+    ├── print-personal-trainer.png / .webp
+    ├── print-site-aurapen.png / .webp
+    ├── aurapen-preview.mp4
+    └── aurapen-preview.webm
 ```
+
+## Rodando localmente
+
+Como é um site estático, não precisa de instalação nem servidor. Duas opções:
+
+1. Abra o `index.html` direto no navegador
+2. Ou, se preferir servir localmente (recomendado para testar corretamente os caminhos relativos e o formulário), use a extensão **Live Server** no VS Code, ou rode:
+   ```bash
+   npx serve .
+   ```
+
+## Seções
+
+| Seção | Descrição |
+|---|---|
+| Hero | Apresentação, disponibilidade para novos projetos |
+| Sobre | Trajetória, formação e o que entrego em cada projeto |
+| Ferramentas | Stack técnica que uso e estou estudando |
+| Serviços | Landing Page, Site Institucional, Ajuste/Manutenção — com prazos estimados |
+| Projetos | Carrossel com trabalhos reais, incluindo link ao vivo de cada um |
+| Processo | Como funciona o fluxo de trabalho, do briefing à entrega |
+| Contato | Formulário funcional (nome, e-mail, telefone, mensagem) + WhatsApp direto |
+
+## Performance e SEO
+
+- Imagens convertidas para WebP com fallback em PNG (`<picture>`)
+- Meta tags completas (Open Graph, Twitter Card, Schema.org) apontando para o domínio correto
+- `robots.txt` e `sitemap.xml` configurados
+- Carregamento prioritário das imagens acima da dobra (hero), lazy loading no restante
+
+## Contato
+
+- WhatsApp: [wa.me/5534999147815](https://wa.me/5534999147815)
+- E-mail: contato@marciosilva.dev.br
+- GitHub: [github.com/MHSilvaDev](https://github.com/MHSilvaDev)
+- LinkedIn: [linkedin.com/in/mhsilvadev](https://www.linkedin.com/in/mhsilvadev/)
+
+## Licença
+
+Este projeto está sob a licença MIT — veja o arquivo [LICENSE](LICENSE) para detalhes.
